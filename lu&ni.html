@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUAP - IFPI | Nic e Lud</title>
+
+<style>
+:root {
+    --fundo: #f4f6f6;
+    --preto: #080a0a;
+    --verde: #087d70;
+    --destaque: #36b9a5;
+    --branco: #ffffff;
+    --borda: #e7eded;
+    --amarelo: #fff1c8;
+    --azul: #d9f5f7;
+    --texto: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.topo {
+    height: 58px;
+    background: var(--preto);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    box-shadow: 0 2px 5px #0002;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 8px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--destaque);
+    color: var(--preto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 58px);
+}
+
+.menu {
+    width: 230px;
+    background: var(--preto);
+    color: #ddd;
+    flex-shrink: 0;
+}
+
+.menu-titulo {
+    padding: 20px 18px 12px;
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #ddd;
+    text-align: left;
+    padding: 14px 19px;
+    font-size: 13px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+.menu button:hover {
+    background: var(--verde);
+    color: white;
+}
+
+.menu button.ativo {
+    background: var(--verde);
+    color: white;
+    border-left-color: var(--destaque);
+}
+
+.conteudo {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+.caminho {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+
+.painel-titulo {
+    padding: 14px 17px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+.painel-corpo {
+    padding: 17px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.info {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 17px;
+    border-radius: 3px;
+}
+
+.info small {
+    display: block;
+    color: #888;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.info strong {
+    font-size: 20px;
+    color: var(--verde);
+}
+
+.botao {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 9px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    margin: 4px 2px;
+}
+
+.botao:hover {
+    background: #065f56;
+}
+
+.botao-secundario {
+    background: #68777c;
+}
+
+.campo {
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 9px;
+    font-size: 13px;
+    margin: 5px 4px 10px 0;
+    max-width: 100%;
+}
+
+.aviso {
+    background: var(--amarelo);
+    border-left: 4px solid var(--verde);
+    padding: 13px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.texto-auxiliar {
+    color: #777;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.ativa {
+    display: block;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid var(--borda);
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: var(--fundo);
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #fafcfc;
+}
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.dia {
+    background: #f7f7f7;
+    border: 1px solid var(--borda);
+    min-height: 65px;
+    padding: 8px 3px;
+    font-size: 12px;
+}
+
+.dia strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.dia.evento {
+    background: var(--azul);
+    border-color: #a8dfe3;
+}
+
+.rodape {
+    padding: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+}
+
+.reserva-confirmada {
+    background: #e5f5f0;
+    color: #176b50;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    .layout {
+        display: block;
+    }
+
+    .menu {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .menu-titulo {
+        display: none;
+    }
+
+    .menu button {
+        min-width: max-content;
+        padding: 14px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    .menu button.ativo {
+        border-bottom-color: var(--destaque);
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="logo">SUAP <span>IFPI</span></div>
+
+    <div class="usuario">
+        <span>Nic e Lud</span>
+        <div class="avatar">NL</div>
+    </div>
+</header>
+
+<div class="layout">
+
+<nav class="menu">
+    <div class="menu-titulo">Menu principal</div>
+
+    <button class="ativo" onclick="abrir('inicio', this)">⌂ &nbsp; Início</button>
+    <button onclick="abrir('requerimentos', this)">▤ &nbsp; Requerimentos</button>
+    <button onclick="abrir('boletins', this)">▥ &nbsp; Boletins</button>
+    <button onclick="abrir('calendario', this)">▦ &nbsp; Calendário</button>
+    <button onclick="abrir('almoco', this)">▣ &nbsp; Reservas do almoço</button>
+</nav>
+
+<main class="conteudo">
+
+<section id="inicio" class="pagina ativa">
+    <div class="caminho">Início / Página inicial</div>
+    <h1>Início</h1>
+
+    <div class="aviso">
+        Bem-vindo(a) ao SUAP - Sistema Unificado de Administração Pública.
+    </div>
+
+    <div class="grade">
+        <div class="info">
+            <small>Instituição</small>
+            <strong>IFPI</strong>
+            <p class="texto-auxiliar">Instituto Federal do Piauí</p>
+        </div>
+
+        <div class="info">
+            <small>Identificação</small>
+            <strong>Nic e Lud</strong>
+            <p class="texto-auxiliar">Perfil do estudante</p>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="painel">
+        <div class="painel-titulo">Informações acadêmicas</div>
+        <div class="painel-corpo">
+            <p>Consulte suas informações acadêmicas e acompanhe suas atividades no sistema.</p>
+            <br>
+            <button class="botao" onclick="abrirPorId('boletins')">Consultar boletins</button>
+            <button class="botao" onclick="abrirPorId('requerimentos')">Meus requerimentos</button>
+        </div>
+    </div>
+
+    <div class="painel">
+        <div class="painel-titulo">Acesso rápido</div>
+        <div class="painel-corpo">
+            <p>Utilize o menu lateral para acessar as funcionalidades disponíveis.</p>
+        </div>
+    </div>
+</section>
+
+<section id="requerimentos" class="pagina">
+    <div class="caminho">Início / Ensino / Requerimentos</div>
+    <h1>Requerimentos</h1>
+
+    <div class="painel">
+        <div class="painel-titulo">Solicitações acadêmicas</div>
+        <div class="painel-corpo">
+            <p>Consulte e acompanhe suas solicitações acadêmicas.</p>
+            <br>
+            <button class="botao" onclick="alert('Demonstração: função de solicitação.')">Adicionar requerimento</button>
+        </div>
+    </div>
+
+    <div class="painel">
+        <div class="painel-titulo">Meus requerimentos</div>
+        <div class="painel-corpo">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Data</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Requerimento acadêmico</td>
+                        <td>—</td>
+                        <td>Sem registro</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <p class="texto-auxiliar">Os dados apresentados são ilustrativos.</p>
+        </div>
+    </div>
+</section>
+
+<section id="boletins" class="pagina">
+    <div class="caminho">Início / Ensino / Boletins</div>
+    <h1>Boletins</h1>
+
+    <div class="painel">
+        <div class="painel-titulo">Consulta de boletim</div>
+        <div class="painel-corpo">
+            <label for="periodo">Período letivo:</label>
+            <select class="campo" id="periodo">
+                <option>2026</option>
+                <option>2025</option>
+            </select>
+            <button class="botao" onclick="alert('Demonstração de consulta.')">Consultar</button>
+        </div>
+    </div>
+
+    <div class="painel">
+        <div class="painel-titulo">Resultado acadêmico</div>
+        <div class="painel-corpo">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Disciplina</th>
+                        <th>Nota</th>
+                        <th>Frequência</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Matemática</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Português</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Informática</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <p class="texto-auxiliar">Tabela ilustrativa para demonstração da interface.</p>
+        </div>
+    </div>
+</section>
+
+<section id="calendario" class="pagina">
+    <div class="caminho">Início / Ensino / Calendário</div>
+    <h1>Calendário</h1>
+
+    <div class="painel">
+        <div class="painel-titulo">Calendário acadêmico</div>
+        <div class="painel-corpo">
+            <h2>Dezembro 2026</h2>
+            <div class="calendario" id="calendarioGrid"></div>
+            <br>
+            <p class="texto-auxiliar">
+                Calendário demonstrativo. Datas e eventos devem ser ajustados conforme o calendário oficial do campus.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="almoco" class="pagina">
+    <div class="caminho">Início / Restaurante Institucional / Reservas</div>
+    <h1>Reservas do almoço</h1>
+
+    <div class="aviso">
+        Área demonstrativa para consulta e reserva de refeições do Restaurante Institucional.
+    </div>
+
+    <div class="painel">
+        <div class="painel-titulo">Reserva de refeição</div>
+        <div class="painel-corpo">
+            <label for="dataAlmoco">Data da refeição:</label>
+            <br>
+            <input class="campo" type="date" id="dataAlmoco">
+            <br>
+
+            <label for="tipoRefeicao">Refeição:</label>
+            <br>
+            <select class="campo" id="tipoRefeicao">
+                <option>Almoço</option>
+            </select>
+            <br>
+
+            <button class="botao" onclick="reservar()">Realizar reserva</button>
+            <div id="mensagemReserva"></div>
+        </div>
+    </div>
+
+    <div class="painel">
+        <div class="painel-titulo">Minhas reservas</div>
+        <div class="painel-corpo">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Refeição</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody id="listaReservas">
+                    <tr>
+                        <td colspan="3">Nenhuma reserva realizada nesta demonstração.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div class="rodape">
+    SUAP - Sistema Unificado de Administração Pública | IFPI
+</div>
+
+</main>
+</div>
+
+<script>
+function abrir(id, botao) {
+    document.querySelectorAll('.pagina').forEach(p => {
+        p.classList.remove('ativa');
+    });
+
+    document.getElementById(id).classList.add('ativa');
+
+    document.querySelectorAll('.menu button').forEach(b => {
+        b.classList.remove('ativo');
+    });
+
+    if (botao) {
+        botao.classList.add('ativo');
+    } else {
+        const botoes = document.querySelectorAll('.menu button');
+        const ids = ['inicio', 'requerimentos', 'boletins', 'calendario', 'almoco'];
+        botoes[ids.indexOf(id)].classList.add('ativo');
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function abrirPorId(id) {
+    abrir(id);
+}
+
+function montarCalendario() {
+    const grid = document.getElementById('calendarioGrid');
+    const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+    dias.forEach(dia => {
+        const elemento = document.createElement('div');
+        elemento.className = 'dia';
+        elemento.innerHTML = '<strong>' + dia + '</strong>';
+        grid.appendChild(elemento);
+    });
+
+    const inicio = new Date(2026, 11, 1).getDay();
+    const total = 31;
+
+    for (let i = 0; i < inicio; i++) {
+        grid.appendChild(document.createElement('div'));
+    }
+
+    for (let dia = 1; dia <= total; dia++) {
+        const elemento = document.createElement('div');
+        elemento.className = 'dia';
+        elemento.innerHTML = '<strong>' + dia + '</strong>';
+        grid.appendChild(elemento);
+    }
+}
+
+function reservar() {
+    const data = document.getElementById('dataAlmoco').value;
+
+    if (!data) {
+        alert('Selecione uma data para continuar.');
+        return;
+    }
+
+    const dataFormatada = data.split('-').reverse().join('/');
+    const tabela = document.getElementById('listaReservas');
+
+    if (tabela.innerText.includes('Nenhuma reserva')) {
+        tabela.innerHTML = '';
+    }
+
+    const linha = document.createElement('tr');
+
+    const celulaData = document.createElement('td');
+    celulaData.textContent = dataFormatada;
+
+    const celulaRefeicao = document.createElement('td');
+    celulaRefeicao.textContent = 'Almoço';
+
+    const celulaSituacao = document.createElement('td');
+    celulaSituacao.textContent = 'Solicitação demonstrativa';
+
+    linha.append(celulaData, celulaRefeicao, celulaSituacao);
+    tabela.appendChild(linha);
+
+    document.getElementById('mensagemReserva').innerHTML =
+        '<div class="reserva-confirmada">Reserva demonstrativa registrada na página.</div>';
+}
+
+montarCalendario();
+</script>
+
+</body>
+</html>
